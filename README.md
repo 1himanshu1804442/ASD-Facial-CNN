@@ -1,12 +1,11 @@
 # 🧠 ASD-Facial-CNN: A Web-Based Preliminary Screening Framework for Autism Spectrum Disorder via Modified-Stem ResNet-50 and Spatial Bi-LSTM
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.14%20%7C%20Torchvision-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.0-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.x%20%7C%20Torchvision-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.3-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![React](https://img.shields.io/badge/React-18.2.0-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.109-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.109+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen.svg)]()
 [![Documentation](https://img.shields.io/badge/Research%20Paper-IEEE%20Format-red.svg)](docs/paper/CNN_ASD_Research_Paper.pdf)
 
 ---
@@ -107,7 +106,7 @@ All six candidate architectures were fine-tuned using transfer learning on the s
 
 ```
 ASD-Facial-CNN/
-├── .github/                     # GitHub workflows and CI automation
+├── .github/workflows/ci.yml     # GitHub Actions CI (Maven tests, Vite build, Python syntax)
 ├── backend-spring/              # Java Spring Boot 3 Gateway
 │   ├── src/main/java/com/neurograph/backend/
 │   │   ├── controller/          # DiagnosticController, PatientController
@@ -117,7 +116,7 @@ ASD-Facial-CNN/
 │   │   ├── model/dto/           # DiagnosticResponseDTO, PatientDemographicsDTO
 │   │   └── exception/           # GlobalExceptionHandler.java (@ControllerAdvice)
 │   ├── src/test/java/           # MockMvc Integration & Unit Tests (25/25 Passing)
-│   ├── pom.xml                  # Maven Project Object Model (Spring Boot 3.2.0)
+│   ├── pom.xml                  # Maven Project Object Model (Spring Boot 3.2.3)
 │   └── mvnw.cmd                 # Maven Wrapper executable
 ├── frontend/                    # React 18 + Vite Clinician Dashboard
 │   ├── src/
@@ -142,8 +141,8 @@ ASD-Facial-CNN/
 │   └── test_model_pipeline.py   # PyTorch forward-pass tensor dimension validation
 ├── docs/                        # Scientific Assets & Publications
 │   ├── figures/                 # High-resolution PNG & PDF methodology diagrams
-│   ├── paper/                   # Complete 7-page compiled IEEE research paper PDF
-│   └── samples/                 # Standardized pediatric photographic test portraits
+│   └── paper/                   # Complete 7-page compiled IEEE research paper PDF
+├── .env.example                 # Environment variable template (PostgreSQL & service URLs)
 ├── dev.ps1                      # 1-Click Multi-Service Windows Orchestrator
 ├── docker-compose.yml           # Production Docker multi-container specification
 ├── Dockerfile.python            # Container definition for FastAPI CNN engine
@@ -174,9 +173,14 @@ The script will automatically:
 
 ### Option 2: Docker Compose
 
+Copy [`.env.example`](.env.example) to `.env` and set `POSTGRES_PASSWORD`, then launch:
+
 ```bash
 docker compose up --build
 ```
+
+> **Note:** Local PostgreSQL runs also require `SPRING_DATASOURCE_PASSWORD` to be exported in your environment (or use the zero-setup H2 profile via `.\dev.ps1 -ForceH2`).
+> **CI Scope:** GitHub Actions runs Spring Boot Maven tests (`25/25`), React/Vite production build, Python bytecode syntax checks (`compileall`), and JSON/YAML validation without downloading GPU PyTorch wheels. Run `pytest tests/ -v` locally or in Google Colab after installing `requirements.txt` for full ML pipeline tests.
 
 ---
 

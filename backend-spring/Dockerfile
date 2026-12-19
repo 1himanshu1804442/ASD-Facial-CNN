@@ -14,7 +14,7 @@ WORKDIR /build
 COPY pom.xml .
 
 # Download dependencies offline to optimize Docker build caching
-RUN mvn dependency:go-offline -B || true
+RUN mvn dependency:go-offline -B
 
 # Copy application source tree
 COPY src ./src

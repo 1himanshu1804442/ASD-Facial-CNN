@@ -12,11 +12,14 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 
-def create_presentation():
-    template_path = Path(r"C:\Users\hy180\Downloads\Review 2_ Format ppt_26-27.pptx")
-    output_path = Path(r"C:\Users\hy180\Downloads\Major_Project_Review_2_Presentation.pptx")
+import argparse
 
-    if template_path.exists():
+def create_presentation(template_path: Path | None = None, output_path: Path | None = None):
+    project_root = Path(__file__).resolve().parent
+    if output_path is None:
+        output_path = project_root / "docs" / "Major_Project_Review_2_Presentation.pptx"
+
+    if template_path is not None and template_path.exists():
         prs = Presentation(str(template_path))
         print("Loaded official GCET Review 2 template.")
     else:
@@ -875,10 +878,20 @@ def create_presentation():
         p.font.size = Pt(9.5)
         p.font.color.rgb = SLATE
 
-    # Save presentation
+    # Ensure output directory exists and save presentation
+    output_path.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(output_path))
     print(f"Successfully generated simplified Major Project Review 2 Presentation ({len(prs.slides)} slides) at:")
     print(str(output_path))
 
 if __name__ == "__main__":
-    create_presentation()
+    parser = argparse.ArgumentParser(description="Generate Major Project Review 2 presentation.")
+    parser.add_argument("--template", type=Path, default=None, help="Optional path to a PPTX template file.")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Optional output PPTX path (default: docs/Major_Project_Review_2_Presentation.pptx).",
+    )
+    args = parser.parse_args()
+    create_presentation(template_path=args.template, output_path=args.output)

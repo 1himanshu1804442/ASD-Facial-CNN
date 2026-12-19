@@ -12,9 +12,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy source code and models
+# Copy source code and ensure runtime mount directory exists for trained weights
 COPY src/ /app/src/
-COPY models/ /app/models/
+RUN mkdir -p /app/models
 
 EXPOSE 8000
 

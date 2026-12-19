@@ -1,20 +1,19 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
     container_name: asd_cnn_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: neurograph_db
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: ${POSTGRES_DB:-neurograph_db}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      # Required from .env or environment so no default password is hardcoded in git
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your .env file}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d neurograph_db"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-neurograph_db}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -53,11 +52,11 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - SPRING_PROFILES_ACTIVE=docker
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/neurograph_db
-      - SPRING_DATASOURCE_USERNAME=postgres
-      - SPRING_DATASOURCE_PASSWORD=postgrespassword
-      - INFERENCE_ENGINE_URL=http://cnn-engine:8000
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/${POSTGRES_DB:-neurograph_db}
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER:-postgres}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your .env file}
+      # Matches neurograph.inference.base-url in application.yml
+      - PYTHON_ML_BASE_URL=http://cnn-engine:8000
 
   frontend:
     build:

@@ -4,7 +4,7 @@ import subprocess
 import time
 import webbrowser
 
-ROOT_DIR = r"C:\Users\hy180\Downloads\ASD-Facial-CNN"
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.join(ROOT_DIR, "frontend")
 BACKEND_DIR = os.path.join(ROOT_DIR, "backend-spring")
 

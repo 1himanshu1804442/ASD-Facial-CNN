@@ -431,8 +431,6 @@ def run_pipeline(
         Path("/content/data/zenodo/extracted/ASD Data"),
         Path("/content/data/ASD Data"),
         Path("/content/ASD Data"),
-        Path(r"C:\Users\hy180\Downloads\Zenodo_ASD_Dataset\ASD Data"),
-        Path(r"C:\Users\hy180\Downloads\Zenodo_ASD_Dataset"),
     ]
     data_dir = raw_data_path
     for cand in candidate_paths:
