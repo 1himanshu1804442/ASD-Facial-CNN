@@ -1,5 +1,6 @@
 # 🧠 ASD-Facial-CNN: A Web-Based Preliminary Screening Framework for Autism Spectrum Disorder via Modified-Stem ResNet-50 and Spatial Bi-LSTM
 
+[![CI](https://github.com/1himanshu1804442/ASD-Facial-CNN/actions/workflows/ci.yml/badge.svg)](https://github.com/1himanshu1804442/ASD-Facial-CNN/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x%20%7C%20Torchvision-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.3-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
